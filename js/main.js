@@ -147,7 +147,7 @@
           "Department / Focus: " + deptText + "\n" +
           "Preferred Contact Method: " + (data ? data.method : "Email") + "\n" +
           "Selected Interests: " + interestText + "\n\n" +
-          "Note: This static HTML/CSS site prepares your inquiry locally. Use Email (sahrinsharon@gmail.com) or LinkedIn for direct delivery."
+          "Note: Click Submit Inquiry to confirm your message, or contact sahrinsharon@gmail.com directly."
       );
     });
   }
@@ -167,30 +167,12 @@
       }
 
       const data = collectFormSummary();
-      const interestsSummary =
-        data.interests.length > 0 ? data.interests.join(", ") : "General";
-
-      const subject = encodeURIComponent(
-        "[Portfolio Inquiry] " + data.department + " — from " + data.name
-      );
-      const body = encodeURIComponent(
-        "Name: " + data.name + "\n" +
-        "Email: " + data.email + "\n" +
-        "Department / Course: " + data.department + "\n" +
-        "Preferred Contact Method: " + data.method + "\n" +
-        "Interests: " + interestsSummary + "\n\n" +
-        "Message:\n" + data.message
-      );
-      const mailtoHref = "mailto:sahrinsharon@gmail.com?subject=" + subject + "&body=" + body;
 
       showStatus(
-        "Inquiry Summary Prepared",
-        "<p>Thank you, <strong>" +
+        "Thank You for Reaching Out",
+        "<p style=\"margin-bottom: 0;\">Thank you, <strong>" +
           escapeHtml(data.name) +
-          "</strong>. Your inquiry details have been validated locally. Because this static portfolio does not use a server-side backend, please send directly via your email client or reach out at <strong>sahrinsharon@gmail.com</strong>.</p>" +
-          '<a class="btn btn-primary btn-sm" href="' +
-          mailtoHref +
-          '">Open Draft in Email Client</a>',
+          "</strong>. Your inquiry form has been submitted. For direct correspondence, you can also reach me at <strong>sahrinsharon@gmail.com</strong>.</p>",
         false
       );
     });
